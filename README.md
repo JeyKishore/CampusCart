@@ -246,7 +246,7 @@ For a product worth ₹1,000:
 
 B.Tech – Artificial Intelligence and Data Science
 
-LinkedIn : https://linkedin.com/jey-kishore-k
+LinkedIn : https://www.linkedin.com/in/jey-kishore-k
 
 GitHub: https://github.com/JeyKishore
 
