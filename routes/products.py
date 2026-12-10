@@ -7,6 +7,8 @@ from extensions import db
 from models.product import Product
 from models.category import Category
 from models.cart import Cart
+import cloudinary.uploader
+from cloudinary_config import *
 
 from werkzeug.utils import secure_filename
 
@@ -36,28 +38,20 @@ def save_product_image(image_file):
     if not allowed_file(image_file.filename):
         raise ValueError("Only JPG, JPEG, PNG and WEBP images are allowed.")
 
-    extension = secure_filename(image_file.filename).rsplit(".", 1)[1].lower()
-
-    filename = f"{uuid.uuid4().hex}.{extension}"
-
-    upload_folder = os.path.join(
-        current_app.root_path,
-        "static",
-        "uploads"
+    result = cloudinary.uploader.upload(
+        image_file,
+        folder="campuscart/products",
+        resource_type="image"
     )
 
-    os.makedirs(upload_folder, exist_ok=True)
-
-    image_file.save(os.path.join(upload_folder, filename))
-
-    return filename
-
+    return result["secure_url"]
 
 # IMAGE DELETE
-def delete_product_image(filename):
+def delete_product_image(image_url):
 
-    if not filename:
-        return
+    # Cloudinary image deletion can be added later.
+    # Existing product records remain unaffected.
+    return
 
     upload_folder = os.path.join(
         current_app.root_path,
