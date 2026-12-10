@@ -1,6 +1,14 @@
 from flask import Flask, render_template
+
 from config import Config
 from extensions import db
+
+# Models
+from models import User, Profile, Category, Product, Cart
+from models.order import Order, OrderItem
+
+# Blueprints
+from routes.auth import auth
 from routes.dashboard import dashboard
 from routes.profile import profile
 from routes.products import products
@@ -9,15 +17,15 @@ from routes.checkout import checkout
 from routes.admin import admin
 from routes.orders import orders
 
-from models import User, Profile, Category, Product, Cart
-from routes.auth import auth
 
 app = Flask(__name__)
 app.config.from_object(Config)
 
+# Initialize database
 db.init_app(app)
 
-# Register Blueprint
+
+# Register Blueprints
 app.register_blueprint(auth)
 app.register_blueprint(dashboard)
 app.register_blueprint(profile)
@@ -28,11 +36,13 @@ app.register_blueprint(admin)
 app.register_blueprint(orders)
 
 
+# Landing Page
 @app.route("/")
 def landing():
     return render_template("index.html")
 
 
+# Initialize database and default categories
 with app.app_context():
 
     db.create_all()
@@ -47,6 +57,7 @@ with app.app_context():
     ]
 
     for name in categories:
+
         existing = Category.query.filter_by(name=name).first()
 
         if not existing:
@@ -56,4 +67,4 @@ with app.app_context():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
