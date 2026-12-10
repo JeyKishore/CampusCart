@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusCart | Order Details</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f6fa;
+            color: #222;
+        }
+
+        nav {
+            background: #172554;
+            color: white;
+            padding: 20px 5%;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 92%;
+            margin: 35px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .detail {
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+
+        .label {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .value {
+            font-weight: bold;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .grand-total {
+            font-size: 21px;
+            font-weight: bold;
+            color: #15803d;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        @media(max-width: 550px) {
+            .item {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>CampusCart</h2>
+</nav>
+
+<main class="container">
+
+    <a href="{{ url_for('orders.my_orders') }}" class="btn">
+        ← Back to My Orders
+    </a>
+
+    <div class="card">
+
+        <h2>Order Information</h2>
+
+        <div class="detail">
+            <div class="label">Order ID</div>
+            <div class="value">{{ order.order_number }}</div>
+        </div>
+
+        <div class="detail">
+            <div class="label">Order Date</div>
+            <div class="value">
+                {{ order.created_at.strftime('%d %b %Y, %I:%M %p') }}
+            </div>
+        </div>
+
+        <div class="detail">
+            <div class="label">Payment Method</div>
+            <div class="value">{{ order.payment_method }}</div>
+        </div>
+
+        <div class="detail">
+            <div class="label">Payment Status</div>
+            <div class="value">{{ order.payment_status }}</div>
+        </div>
+
+        <div class="detail">
+            <div class="label">Order Tracking Status</div>
+            <div class="value">{{ order.order_status }}</div>
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Purchased Products</h2>
+
+        {% for item in order.items %}
+
+        <div class="item">
+
+            <div>
+                <strong>{{ item.product.name }}</strong>
+                <p>Quantity: {{ item.quantity }}</p>
+                <p>Unit Price: ₹{{ "%.2f"|format(item.unit_price) }}</p>
+            </div>
+
+            <strong>
+                ₹{{ "%.2f"|format(item.unit_price * item.quantity) }}
+            </strong>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Delivery Information</h2>
+
+        <div class="detail">
+            <div class="label">Receiver Name</div>
+            <div class="value">{{ order.receiver_name }}</div>
+        </div>
+
+        <div class="detail">
+            <div class="label">Phone Number</div>
+            <div class="value">{{ order.phone }}</div>
+        </div>
+
+        <div class="detail">
+            <div class="label">Delivery Address</div>
+            <div class="value">{{ order.address }}</div>
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Payment Summary</h2>
+
+        <div class="total">
+            <span>Subtotal</span>
+            <strong>₹{{ "%.2f"|format(order.subtotal) }}</strong>
+        </div>
+
+        <div class="total">
+            <span>Delivery Charge</span>
+            <strong>₹{{ "%.2f"|format(order.delivery_charge) }}</strong>
+        </div>
+
+        <div class="total grand-total">
+            <span>Total Amount</span>
+            <span>₹{{ "%.2f"|format(order.total_amount) }}</span>
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

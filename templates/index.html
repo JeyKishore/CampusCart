@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusCart | Student Marketplace</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+        .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-size: 29px;
+    font-weight: 800;
+    color: #172033;
+}
+
+.brand img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.brand span {
+    color: #172033;
+}
+
+.brand span::after {
+    content: ".";
+    color: #4f46e5;
+}
+
+        body {
+            background: #f8fafc;
+            color: #172033;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 7%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: #4f46e5;
+        }
+
+        .logo span {
+            color: #172033;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #4f46e5;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3730a3;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1px solid #4f46e5;
+            color: #4f46e5;
+        }
+
+        .btn-outline:hover {
+            background: #eef2ff;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            padding: 100px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background: linear-gradient(120deg, #eef2ff, #f8fafc);
+        }
+
+        .hero-content {
+            max-width: 620px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #4338ca;
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            line-height: 1.15;
+            margin-bottom: 22px;
+            color: #172033;
+        }
+
+        .hero h1 span {
+            color: #4f46e5;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-visual {
+            width: 400px;
+            min-height: 350px;
+            border-radius: 30px;
+            background: linear-gradient(145deg, #4f46e5, #818cf8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 20px 50px rgba(79,70,229,0.2);
+            position: relative;
+        }
+
+        .hero-icon {
+            font-size: 130px;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 16px 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            font-weight: 600;
+        }
+
+        .floating-one {
+            top: 30px;
+            left: -35px;
+        }
+
+        .floating-two {
+            bottom: 35px;
+            right: -30px;
+        }
+
+        /* FEATURES */
+
+        .section {
+            padding: 85px 7%;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 50px;
+        }
+
+        .section-heading h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .section-heading p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+        .feature-icon {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        /* HOW IT WORKS */
+
+        .how-section {
+            background: #eef2ff;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            background: #4f46e5;
+            color: white;
+            border-radius: 50%;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .step-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        /* COMMUNITY */
+
+        .community {
+            padding: 75px 7%;
+            text-align: center;
+            background: #172554;
+            color: white;
+        }
+
+        .community h2 {
+            font-size: 36px;
+            margin-bottom: 18px;
+        }
+
+        .community p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            text-align: center;
+            padding: 75px 7%;
+            background: white;
+        }
+
+        .contact h2 {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .contact p {
+            color: #64748b;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #0f172a;
+            color: white;
+            padding: 35px 7%;
+            text-align: center;
+        }
+
+        footer p {
+            color: #94a3b8;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #a5b4fc;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                width: 85%;
+            }
+
+            .features,
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .nav-buttons .btn {
+                padding: 9px 12px;
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 65px 6%;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero-visual {
+                min-height: 250px;
+            }
+
+            .hero-icon {
+                font-size: 90px;
+            }
+
+            .features,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2,
+            .community h2 {
+                font-size: 29px;
+            }
+
+            .floating-card {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <a href="{{ url_for('landing') }}" class="brand">
+    <img
+        src="{{ url_for('static', filename='images/campuscart-logo.png') }}"
+        alt="CampusCart Logo"
+    >
+    <span>CampusCart</span>
+</a>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div class="nav-buttons">
+
+            <a href="{{ url_for('auth.login') }}"
+               class="btn btn-outline">
+                Login
+            </a>
+
+            <a href="{{ url_for('auth.register') }}"
+               class="btn btn-primary">
+                Register
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="tag">
+                🎓 Built for Students, Powered by Community
+            </span>
+
+            <h1>
+                Your Campus.<br>
+                Your Marketplace.<br>
+                <span>Your CampusCart.</span>
+            </h1>
+
+            <p>
+                CampusCart is a student-focused online marketplace
+                that connects buyers and sellers within the campus
+                community. Discover useful products, buy and sell
+                with ease, and give pre-loved items a new home.
+                Everything you need, all in one place.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('auth.register') }}"
+                   class="btn btn-primary">
+                    Get Started →
+                </a>
+
+                <a href="{{ url_for('auth.login') }}"
+                   class="btn btn-outline">
+                    Explore Your Account
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-visual">
+
+            <div class="hero-icon">🛍️</div>
+
+            <div class="floating-card floating-one">
+                📚 Books & Study Materials
+            </div>
+
+            <div class="floating-card floating-two">
+                🤝 Student Marketplace
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+
+        <div class="section-heading">
+
+            <h2>Everything You Need in One Marketplace</h2>
+
+            <p>
+                A simple and convenient platform designed to make
+                buying and selling within the student community easier.
+            </p>
+
+        </div>
+
+
+        <div class="features">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🛒</div>
+
+                <h3>Easy Shopping</h3>
+
+                <p>
+                    Browse available products, explore categories,
+                    add items to your cart and place orders conveniently.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">📦</div>
+
+                <h3>Sell Your Products</h3>
+
+                <p>
+                    Register as a seller, upload product images,
+                    manage listings and receive customer orders.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🚚</div>
+
+                <h3>Order Tracking</h3>
+
+                <p>
+                    Follow your order journey from processing and
+                    packing to shipping and delivery.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🛡️</div>
+
+                <h3>Product Approval</h3>
+
+                <p>
+                    Products are reviewed by the administrator
+                    before appearing in the marketplace.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">💰</div>
+
+                <h3>Transparent Pricing</h3>
+
+                <p>
+                    Clear product pricing with a defined platform
+                    commission for seller transactions.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">👥</div>
+
+                <h3>Student Community</h3>
+
+                <p>
+                    Connect buyers and sellers through one
+                    convenient student-oriented marketplace.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="section how-section" id="how-it-works">
+
+        <div class="section-heading">
+
+            <h2>How CampusCart Works</h2>
+
+            <p>
+                Getting started is simple. Follow three easy steps
+                to become part of the CampusCart community.
+            </p>
+
+        </div>
+
+
+        <div class="steps">
+
+            <div class="step-card">
+
+                <div class="step-number">1</div>
+
+                <h3>Create Your Account</h3>
+
+                <p>
+                    Register as a buyer or seller and access
+                    your personalized dashboard.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">2</div>
+
+                <h3>Explore or Sell</h3>
+
+                <p>
+                    Discover available products or upload your
+                    own products for administrator approval.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">3</div>
+
+                <h3>Order and Deliver</h3>
+
+                <p>
+                    Place orders, prepare shipments and track
+                    the fulfillment process.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- COMMUNITY CTA -->
+    <section class="community">
+
+        <h2>Be Part of the CampusCart Community!</h2>
+
+        <p>
+            Whether you want to discover useful products or turn
+            your unused items into something valuable, CampusCart
+            gives you a convenient place to get started.
+        </p>
+
+        <a href="{{ url_for('auth.register') }}"
+           class="btn btn-primary">
+            Join CampusCart Today →
+        </a>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+
+        <h2>Get in Touch</h2>
+
+        <p>
+            Have questions, suggestions or need assistance?
+            We'd love to hear from you.
+        </p>
+
+        <a href="{{ url_for('auth.login') }}"
+           class="btn btn-outline">
+            Contact & Account Support
+        </a>
+
+        <!-- Replace this placeholder with your official support email -->
+        <!-- Example: <p>Support: support@yourdomain.com</p> -->
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>CampusCart</h2>
+
+        <p>
+            Making student buying and selling simpler.
+        </p>
+
+        <p>
+            © 2026 CampusCart. All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>

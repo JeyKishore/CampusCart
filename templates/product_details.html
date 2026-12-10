@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusCart | Product Details</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/product.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>CampusCart</h2>
+        <a href="{{ url_for('products.browse_products') }}">
+            Marketplace
+        </a>
+    </nav>
+
+    <main class="container">
+
+        <div class="product-details">
+
+            <div class="details-image">
+
+                {% if product.image %}
+
+                <img
+                    src="{{ url_for('static', filename='uploads/' + product.image) }}"
+                    alt="{{ product.name }}"
+                >
+
+                {% else %}
+
+                <div class="no-image">
+                    No Image Available
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            <div class="details-info">
+
+                <span class="category">
+                    {{ product.category.name }}
+                </span>
+
+                <h1>{{ product.name }}</h1>
+
+                <h2>₹{{ product.price }}</h2>
+
+                <p>{{ product.description }}</p>
+
+                <p>
+                    Available Stock: {{ product.stock }}
+                </p>
+
+                <p>
+                    Seller: {{ product.seller.username }}
+                </p>
+
+                {% if product.stock > 0 and product.seller_id != session.user_id %}
+
+    <form method="POST"
+          action="{{ url_for('products.add_to_cart', product_id=product.id) }}">
+
+        <label for="quantity">Quantity</label>
+
+        <input
+            type="number"
+            id="quantity"
+            name="quantity"
+            value="1"
+            min="1"
+            max="{{ product.stock }}"
+            required
+        >
+
+        <button type="submit">Add to Cart</button>
+
+    </form>
+
+{% elif product.seller_id == session.user_id %}
+
+    <p>This is your own product listing.</p>
+
+{% else %}
+
+    <p>Currently Out of Stock</p>
+
+{% endif %}
+                <br>
+
+                <a href="{{ url_for('products.browse_products') }}">
+                    Back to Marketplace
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusCart | Manage Orders</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f6fa;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 5%;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1150px;
+            margin: 35px auto;
+        }
+
+        .order-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .order-card h3 {
+            color: #2563eb;
+        }
+
+        .details {
+            line-height: 1.9;
+            color: #555;
+        }
+
+        .status-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        select {
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            min-width: 190px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .flash {
+            padding: 12px;
+            background: #dbeafe;
+            margin-bottom: 15px;
+            border-radius: 6px;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>CampusCart Admin</h2>
+</header>
+
+<main class="container">
+
+    <a href="{{ url_for('admin.dashboard') }}" class="back">
+        ← Back to Dashboard
+    </a>
+
+    <h1>Manage Orders</h1>
+    <p>Monitor customer purchases and update delivery progress.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% for order in orders %}
+
+    <div class="order-card">
+
+        <h3>{{ order.order_number }}</h3>
+
+        <div class="details">
+
+            <strong>Buyer:</strong>
+            {{ order.buyer.username }}<br>
+
+            <strong>Receiver:</strong>
+            {{ order.receiver_name }}<br>
+
+            <strong>Phone:</strong>
+            {{ order.phone }}<br>
+
+            <strong>Order Date:</strong>
+            {{ order.created_at.strftime('%d %b %Y, %I:%M %p') }}<br>
+
+            <strong>Total Amount:</strong>
+            ₹{{ "%.2f"|format(order.total_amount) }}<br>
+
+            <strong>Payment Method:</strong>
+            {{ order.payment_method }}<br>
+
+            <strong>Payment Status:</strong>
+            {{ order.payment_status }}<br>
+
+            <strong>Current Order Status:</strong>
+            {{ order.order_status }}<br>
+
+            <strong>Products:</strong><br>
+
+            {% for item in order.items %}
+                {{ item.product.name }} × {{ item.quantity }}<br>
+            {% endfor %}
+
+        </div>
+
+        <form
+            method="POST"
+            action="{{ url_for('admin.update_order_status', order_id=order.id) }}"
+            class="status-form">
+
+            <select name="order_status" required>
+
+                {% for status in order_statuses %}
+
+                    <option
+                        value="{{ status }}"
+                        {% if order.order_status == status %}selected{% endif %}>
+
+                        {{ status }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">
+                Update Tracking Status
+            </button>
+
+        </form>
+
+    </div>
+
+    {% else %}
+
+        <div class="empty">
+            <h2>No Orders Found</h2>
+            <p>Customer orders will appear here.</p>
+        </div>
+
+    {% endfor %}
+
+</main>
+
+</body>
+</html>

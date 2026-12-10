@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusCart | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <h2>CampusCart</h2>
+
+        <div>
+            <span>Welcome, {{ session.username }}!</span>
+
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <h1>
+            {% if session.role == 'buyer' %}
+                Buyer Dashboard
+            {% elif session.role == 'seller' %}
+                Seller Dashboard
+            {% else %}
+                Dashboard
+            {% endif %}
+        </h1>
+
+        <p>Welcome to your CampusCart marketplace.</p>
+
+        <section class="cards">
+
+            <!-- BUYER DASHBOARD -->
+            {% if session.role == 'buyer' %}
+
+            <div class="card">
+                <h3>Browse Products</h3>
+                <p>Explore products listed by students.</p>
+
+                <a href="{{ url_for('products.browse_products') }}">
+                    <button type="button">Explore Products</button>
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>My Cart</h3>
+                <p>View products added to your cart.</p>
+
+                <a href="{{ url_for('cart.view_cart') }}">
+                    <button type="button">View Cart</button>
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>My Orders</h3>
+                <p>View your purchases and track delivery status.</p>
+
+                <a href="{{ url_for('orders.my_orders') }}">
+                    <button type="button">Track Orders</button>
+                </a>
+            </div>
+
+
+            <!-- SELLER DASHBOARD -->
+            {% elif session.role == 'seller' %}
+
+            <div class="card">
+                <h3>Add Product</h3>
+                <p>List a new product for students.</p>
+
+                <a href="{{ url_for('products.add_product') }}">
+                    <button type="button">Add Product</button>
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>My Products</h3>
+                <p>Manage products and check admin approval status.</p>
+
+                <a href="{{ url_for('products.my_products') }}">
+                    <button type="button">Manage Products</button>
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>My Orders</h3>
+                <p>View customer purchases, delivery addresses and prepare shipments.</p>
+
+                <a href="{{ url_for('orders.seller_orders') }}">
+                    <button type="button">Manage Orders</button>
+                </a>
+            </div>
+
+
+            <!-- ADMIN DASHBOARD -->
+            {% elif session.role == 'admin' %}
+
+            <div class="card">
+                <h3>Admin Dashboard</h3>
+                <p>Monitor CampusCart marketplace activities.</p>
+
+                <a href="{{ url_for('admin.dashboard') }}">
+                    <button type="button">Open Dashboard</button>
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Product Approvals</h3>
+                <p>Review seller products and manage approvals.</p>
+
+                <a href="{{ url_for('admin.pending_products') }}">
+                    <button type="button">Review Products</button>
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Order Management</h3>
+                <p>Monitor customer orders and delivery progress.</p>
+
+                <a href="{{ url_for('admin.manage_orders') }}">
+                    <button type="button">Manage Orders</button>
+                </a>
+            </div>
+
+            {% endif %}
+
+
+            <!-- COMMON PROFILE CARD -->
+            <div class="card">
+                <h3>My Profile</h3>
+                <p>Manage your personal information.</p>
+
+                <a href="{{ url_for('profile.view_profile') }}">
+                    <button type="button">View Profile</button>
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

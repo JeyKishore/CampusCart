@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pending Products | CampusCart</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            margin: 0;
+            padding: 30px 5%;
+        }
+
+        h1 {
+            color: #172554;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .product {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .product img {
+            width: 170px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 9px;
+            background: #eee;
+        }
+
+        .details {
+            flex: 1;
+            min-width: 230px;
+        }
+
+        .details p {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .approve {
+            background: #16a34a;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .reject {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            resize: vertical;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        @media(max-width: 600px) {
+            .product img {
+                width: 100%;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="{{ url_for('admin.dashboard') }}" class="back">
+        ← Back to Dashboard
+    </a>
+
+    <h1>Pending Product Approvals</h1>
+    <p>Review seller submissions before publishing them in the marketplace.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if products %}
+
+        {% for product in products %}
+
+            <div class="product">
+
+                {% if product.image %}
+                    <img src="{{ url_for('static', filename='uploads/' + product.image) }}"
+                         alt="{{ product.name }}">
+                {% else %}
+                    <img src="https://placehold.co/170x160?text=No+Image"
+                         alt="No image">
+                {% endif %}
+
+                <div class="details">
+
+                    <h2>{{ product.name }}</h2>
+
+                    <p><strong>Seller:</strong> {{ product.seller.username }}</p>
+
+                    <p><strong>Category:</strong> {{ product.category.name }}</p>
+
+                    <p><strong>Price:</strong> ₹{{ product.price }}</p>
+
+                    <p><strong>Stock:</strong> {{ product.stock }}</p>
+
+                    <p><strong>Description:</strong> {{ product.description or 'No description provided.' }}</p>
+
+                    <p><strong>Status:</strong> {{ product.approval_status }}</p>
+
+                    <form method="POST"
+                          action="{{ url_for('admin.approve_product', product_id=product.id) }}"
+                          style="display:inline-block;">
+
+                        <button type="submit" class="approve">
+                            Approve
+                        </button>
+
+                    </form>
+
+                    <form method="POST"
+                          action="{{ url_for('admin.reject_product', product_id=product.id) }}">
+
+                        <textarea
+                            name="rejection_reason"
+                            placeholder="Enter rejection reason..."
+                            required></textarea>
+
+                        <button type="submit" class="reject">
+                            Reject Product
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2>All caught up!</h2>
+            <p>There are no products waiting for approval.</p>
+        </div>
+
+    {% endif %}
+
+</body>
+</html>

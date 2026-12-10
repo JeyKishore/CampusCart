@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusCart | My Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>CampusCart</h2>
+        <a href="{{ url_for('dashboard.home') }}">Dashboard</a>
+    </nav>
+
+    <main class="container">
+        <h1>My Profile</h1>
+        <p>Manage your personal information.</p>
+
+        <div class="profile-card">
+            <h2>{{ session.username }}</h2>
+            <p>Account Type: {{ session.role|capitalize }}</p>
+
+            <form method="POST">
+
+    <label>Full Name</label>
+    <input type="text" name="full_name"
+           value="{{ user_profile.full_name or '' }}"
+           placeholder="Enter your full name">
+
+    <label>Phone Number</label>
+    <input type="tel" name="phone"
+           value="{{ user_profile.phone or '' }}"
+           placeholder="Enter your phone number">
+
+    <label>Address</label>
+    <textarea name="address"
+              placeholder="Enter your address">{{ user_profile.address or '' }}</textarea>
+
+    <button type="submit">Save Profile</button>
+
+</form>
+        </div>
+    </main>
+    <script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+
+</body>
+</html>

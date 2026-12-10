@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusCart | Seller Orders</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <style>
+        .orders-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .order-card {
+            background: white;
+            padding: 22px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .order-info {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #e0f2fe;
+            color: #075985;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>CampusCart</h2>
+
+    <div>
+        <a href="{{ url_for('dashboard.home') }}">Dashboard</a>
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+    </div>
+</nav>
+
+<main class="orders-container">
+
+    <h1>My Orders</h1>
+    <p>Manage customer purchases and prepare shipments.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="flash {{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+        <div class="order-card">
+
+            <div class="order-header">
+                <h3>{{ order.order_number }}</h3>
+                <span>{{ order.created_at.strftime('%d-%m-%Y') }}</span>
+            </div>
+
+            <div class="order-info">
+
+                <p>
+                    <strong>Buyer:</strong>
+                    {{ order.receiver_name }}
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    {{ order.phone }}
+                </p>
+
+                <p>
+                    <strong>Delivery Address:</strong>
+                    {{ order.address }}
+                </p>
+
+                <p>
+                    <strong>Your Products:</strong>
+                    {{ order.items | selectattr('seller_id', 'equalto', session.user_id) | list | length }}
+                </p>
+
+                {% for item in order.items %}
+
+                    {% if item.seller_id == session.user_id %}
+
+                    <p>
+                        {{ item.product.name }}
+                        × {{ item.quantity }}
+                        — ₹{{ item.seller_amount }}
+                    </p>
+
+                    <span class="status">
+                        {{ item.fulfillment_status }}
+                    </span>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+            <a href="{{ url_for('orders.seller_order_details', order_id=order.id) }}"
+               class="btn">
+                View Order & Update Status
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2>No Orders Yet</h2>
+            <p>Customer purchases containing your products will appear here.</p>
+        </div>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>

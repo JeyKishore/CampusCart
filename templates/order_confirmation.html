@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusCart | Order Confirmation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            margin: 0;
+            color: #222;
+        }
+
+        .navbar {
+            background: #4f46e5;
+            color: white;
+            padding: 20px 5%;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 65px;
+            color: #16a34a;
+        }
+
+        .order-details {
+            text-align: left;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        .order-details p {
+            margin: 15px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 25px;
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>CampusCart</h2>
+    </nav>
+
+    <main class="container">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Order Placed Successfully!</h1>
+
+        <p>Thank you for shopping with CampusCart.</p>
+
+        <div class="order-details">
+
+            <p>
+                <strong>Order Number:</strong>
+                {{ order.order_number }}
+            </p>
+
+            <p>
+                <strong>Receiver:</strong>
+                {{ order.receiver_name }}
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                {{ order.phone }}
+            </p>
+
+            <p>
+                <strong>Payment Method:</strong>
+                {{ "Cash on Delivery" if order.payment_method == "cod" else "Mock Online Payment" }}
+            </p>
+
+            <p>
+                <strong>Payment Status:</strong>
+                {{ order.payment_status }}
+            </p>
+
+            <p>
+                <strong>Order Status:</strong>
+                {{ order.order_status }}
+            </p>
+
+            <hr>
+
+            <h2>
+                Total: ₹{{ "%.2f"|format(order.total_amount|float) }}
+            </h2>
+
+        </div>
+
+        <a href="{{ url_for('products.browse_products') }}" class="btn">
+            Continue Shopping
+        </a>
+
+    </main>
+
+</body>
+
+</html>

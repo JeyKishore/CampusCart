@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusCart | Checkout</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            margin: 0;
+            color: #222;
+        }
+
+        .navbar {
+            background: #172554;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .product-row,
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .product-row {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 12px;
+        }
+
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .payment-note {
+            background: #eff6ff;
+            padding: 12px;
+            border-radius: 7px;
+            margin-top: 15px;
+            color: #1e40af;
+        }
+
+        .place-order {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        @media(max-width: 750px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>CampusCart</h2>
+        <a href="{{ url_for('cart.view_cart') }}">Back to Cart</a>
+    </nav>
+
+    <main class="container">
+
+        <h1>Checkout</h1>
+        <p>Enter your delivery details and review your order.</p>
+
+        <div class="checkout-layout">
+
+            <!-- DELIVERY DETAILS -->
+            <section class="card">
+
+                <h2>Delivery Information</h2>
+
+                <form method="POST" action="{{ url_for('checkout.checkout_page') }}">
+
+    <h2>Delivery Information</h2>
+
+    <label>Receiver Name</label>
+    <input
+        type="text"
+        name="receiver_name"
+        placeholder="Enter receiver name"
+        maxlength="150"
+        required
+    >
+
+    <label>Phone Number</label>
+    <input
+        type="tel"
+        name="phone"
+        placeholder="10-digit mobile number"
+        pattern="[0-9]{10}"
+        maxlength="10"
+        required
+    >
+
+    <label>Delivery Address</label>
+    <textarea
+        name="address"
+        placeholder="Enter complete delivery address"
+        maxlength="5000"
+        required
+    ></textarea>
+
+    <h2>Payment Method</h2>
+
+    <label>
+        <input
+            type="radio"
+            name="payment_method"
+            value="cod"
+            required
+        >
+        Cash on Delivery
+    </label>
+
+    <label>
+        <input
+            type="radio"
+            name="payment_method"
+            value="mock_online"
+            required
+        >
+        Mock Online Payment
+    </label>
+
+    <button type="submit" class="place-order">
+        Place Order
+    </button>
+
+</form>
+
+                <div class="payment-note">
+                    This is a demonstration checkout. No actual payment will be processed.
+                </div>
+
+            </section>
+
+            <!-- ORDER SUMMARY -->
+            <aside class="card">
+
+                <h2>Order Summary</h2>
+
+                {% for item in cart_items %}
+
+                <div class="product-row">
+
+                    <div>
+                        <strong>{{ item.product.name }}</strong>
+                        <p>Quantity: {{ item.quantity }}</p>
+                    </div>
+
+                    <strong>
+                        ₹{{ "%.2f"|format(item.product.price|float * item.quantity) }}
+                    </strong>
+
+                </div>
+
+                {% endfor %}
+
+                <hr>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>₹{{ "%.2f"|format(subtotal) }}</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Delivery</span>
+
+                    <span>
+                        {% if delivery_charge == 0 %}
+                            FREE
+                        {% else %}
+                            ₹{{ "%.2f"|format(delivery_charge) }}
+                        {% endif %}
+                    </span>
+                </div>
+
+                <hr>
+
+                <div class="summary-row total">
+                    <span>Grand Total</span>
+                    <span>₹{{ "%.2f"|format(total) }}</span>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

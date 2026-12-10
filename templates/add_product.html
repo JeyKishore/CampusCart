@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusCart | Add Product</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/product.css') }}">
+
+    <style>
+        .image-upload {
+            margin: 15px 0 20px;
+        }
+
+        .image-upload input {
+            width: 100%;
+            padding: 12px;
+            border: 1px dashed #aaa;
+            border-radius: 8px;
+            background: #f9fafb;
+        }
+
+        .image-preview {
+            display: none;
+            margin-top: 15px;
+            max-width: 250px;
+            max-height: 220px;
+            object-fit: contain;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .image-help {
+            display: block;
+            margin-top: 7px;
+            color: #777;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>CampusCart</h2>
+        <a href="{{ url_for('dashboard.home') }}">Dashboard</a>
+    </nav>
+
+    <main class="container">
+
+        <h1>Add New Product</h1>
+        <p>List your product for other students.</p>
+
+        <div class="product-card">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <label>Product Name *</label>
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter product name"
+                    required
+                >
+
+                <label>Description</label>
+                <textarea
+                    name="description"
+                    placeholder="Describe your product"
+                ></textarea>
+
+                <label>Category *</label>
+                <select name="category_id" required>
+                    <option value="">Select Category</option>
+
+                    {% for category in categories %}
+                    <option value="{{ category.id }}">
+                        {{ category.name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+                <label>Price (₹) *</label>
+                <input
+                    type="number"
+                    name="price"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Enter price"
+                    required
+                >
+
+                <label>Available Stock</label>
+                <input
+                    type="number"
+                    name="stock"
+                    min="1"
+                    value="1"
+                    required
+                >
+
+                <!-- PRODUCT IMAGE UPLOAD -->
+                <div class="image-upload">
+
+                    <label for="image">Product Image *</label>
+
+                    <input
+                        type="file"
+                        id="image"
+                        name="image"
+                        accept=".jpg,.jpeg,.png,.webp"
+                        required
+                        onchange="previewImage(event)"
+                    >
+
+                    <small class="image-help">
+                        Upload JPG, JPEG, PNG or WEBP images.
+                    </small>
+
+                    <img
+                        id="imagePreview"
+                        class="image-preview"
+                        alt="Product image preview"
+                    >
+
+                </div>
+
+                <button type="submit">Add Product</button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <script>
+        function previewImage(event) {
+            const file = event.target.files[0];
+            const preview = document.getElementById("imagePreview");
+
+            if (!file) {
+                preview.style.display = "none";
+                preview.removeAttribute("src");
+                return;
+            }
+
+            const allowedTypes = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+            if (!allowedTypes.includes(file.type)) {
+                alert("Please select a JPG, PNG or WEBP image.");
+                event.target.value = "";
+                preview.style.display = "none";
+                return;
+            }
+
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = "block";
+        }
+    </script>
+
+    <script src="{{ url_for('static', filename='js/product.js') }}"></script>
+
+</body>
+</html>
